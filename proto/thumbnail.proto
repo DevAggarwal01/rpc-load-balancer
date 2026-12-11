@@ -1,0 +1,29 @@
+syntax = "proto3";
+package thumbnail.v1;
+
+enum OutputFormat { OUTPUT_FORMAT_UNSPECIFIED = 0; JPEG = 1; PNG = 2; }
+message ThumbnailRequest {
+  string image_id = 1;
+  string image_version = 2;
+  uint32 width = 3;
+  uint32 height = 4;
+  OutputFormat output_format = 5;
+}
+message ThumbnailReply { bytes encoded_image = 1; }
+enum CacheResult {
+  CACHE_RESULT_UNSPECIFIED = 0;
+  HIT = 1;
+  GENERATED_AND_CACHED = 2;
+  GENERATED_NOT_CACHED = 3;
+}
+message BackendReply {
+  bytes encoded_image = 1;
+  CacheResult cache_result = 2;
+}
+service ThumbnailService {
+  rpc GetThumbnail(ThumbnailRequest) returns (ThumbnailReply);
+}
+service ReplicaService {
+  rpc GetThumbnail(ThumbnailRequest) returns (BackendReply);
+}
+

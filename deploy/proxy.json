@@ -1,0 +1,19 @@
+{
+  "listen": "0.0.0.0:50051",
+  "metrics": "0.0.0.0:9090",
+  "policy": "least_in_flight",
+  "max_pending": 256,
+  "max_pending_bytes": 1048576,
+  "max_queue_wait_ms": 100,
+  "default_timeout_ms": 2000,
+  "max_lifetime_ms": 5000,
+  "probe_interval_ms": 1000,
+  "probe_timeout_ms": 200,
+  "replicas": [
+    {"id": "A", "address": "replica-a:50061", "concurrency": 4},
+    {"id": "B", "address": "replica-b:50061", "concurrency": 4},
+    {"id": "C", "address": "replica-c:50061", "concurrency": 4},
+    {"id": "D", "address": "replica-d:50061", "concurrency": 4}
+  ]
+}
+

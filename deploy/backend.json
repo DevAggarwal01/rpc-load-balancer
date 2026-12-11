@@ -1,0 +1,9 @@
+{
+  "listen": "0.0.0.0:50061",
+  "manifest": "/app/corpus/manifest.json",
+  "workers": 4,
+  "max_pending": 16,
+  "cache_bytes": 67108864,
+  "cache_entries": 10000
+}
+

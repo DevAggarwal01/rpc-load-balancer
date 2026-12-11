@@ -1,0 +1,8 @@
+.deps
+.git
+.agents
+.codex
+.aws
+build*
+results
+**/__pycache__

@@ -1,0 +1,38 @@
+x-service: &service
+  image: rpc-load-balancer:local
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  mem_limit: 512m
+  cpus: 1.0
+  stop_grace_period: 10s
+
+services:
+  proxy:
+    <<: *service
+    command: ["/app/build/thumbnail_proxy", "/app/deploy/proxy.json"]
+    ports:
+      - "127.0.0.1:50051:50051"
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - replica-a
+      - replica-b
+      - replica-c
+      - replica-d
+  replica-a:
+    <<: *service
+    command: ["/app/build/thumbnail_backend", "/app/deploy/backend.json"]
+  replica-b:
+    <<: *service
+    command: ["/app/build/thumbnail_backend", "/app/deploy/backend.json"]
+  replica-c:
+    <<: *service
+    command: ["/app/build/thumbnail_backend", "/app/deploy/backend.json"]
+  replica-d:
+    <<: *service
+    command: ["/app/build/thumbnail_backend", "/app/deploy/backend.json"]
+
